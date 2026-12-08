@@ -7,7 +7,7 @@ where `vi_scripthook_conf.toml` points), and press F11 in the game or reload it 
 
 | Script | What it does |
 | --- | --- |
-| [`noclip`](noclip/main.js) | F6 turns it on and off. The player flies where the camera looks, through walls, unhurt: W A S D (or the left stick), Space up, Ctrl down, Shift faster. Also `(await import("script:noclip")).toggle()` from a snippet or an agent. |
+| [`noclip`](noclip/main.js) | F3 turns it on and off. The player flies where the camera looks, through walls, unhurt: W A S D (or the left stick), Space up, Ctrl down, Shift faster. Also `(await import("script:noclip")).toggle()` from a snippet or an agent. |
 
 What a script sees (`natives`, `keys`, the timers, `console`) is in vi-scripthook's
 [`crates/vi-js/README.md`](https://github.com/vi-city/vi-scripthook/blob/main/crates/vi-js/README.md). Its release
