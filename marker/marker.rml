@@ -1,0 +1,16 @@
+<rml>
+<head>
+	<title>Markers</title>
+	<link type="text/rcss" href="marker.rcss"/>
+</head>
+<body>
+	<div id="m0" class="marker away"><div class="label"><span id="m0-name"/><span id="m0-far" class="far"/></div><div class="pin"/></div>
+	<div id="m1" class="marker away"><div class="label"><span id="m1-name"/><span id="m1-far" class="far"/></div><div class="pin"/></div>
+	<div id="m2" class="marker away"><div class="label"><span id="m2-name"/><span id="m2-far" class="far"/></div><div class="pin"/></div>
+	<div id="m3" class="marker away"><div class="label"><span id="m3-name"/><span id="m3-far" class="far"/></div><div class="pin"/></div>
+	<div id="m4" class="marker away"><div class="label"><span id="m4-name"/><span id="m4-far" class="far"/></div><div class="pin"/></div>
+	<div id="m5" class="marker away"><div class="label"><span id="m5-name"/><span id="m5-far" class="far"/></div><div class="pin"/></div>
+	<div id="m6" class="marker away"><div class="label"><span id="m6-name"/><span id="m6-far" class="far"/></div><div class="pin"/></div>
+	<div id="m7" class="marker away"><div class="label"><span id="m7-name"/><span id="m7-far" class="far"/></div><div class="pin"/></div>
+</body>
+</rml>
