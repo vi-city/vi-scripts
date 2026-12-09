@@ -1,70 +1,329 @@
-/* RmlUi gives elements no styles of its own: what is a block is said here. */
+/* The menu as design/menu.pen of vi-scripthook draws it. RmlUi gives elements no styles of its own: what is a
+   block is said here. */
 body {
 	display: block;
 	width: 100%;
 	height: 100%;
 	font-family: "Segoe UI";
-	font-size: 18dp;
-	color: #f2f2f2;
+	font-size: 17dp;
+	color: #f1f2f5;
 }
 div { display: block; }
 
-#menu {
+/* Where the menu stands, how large it is and which colour it picks with: classes the settings page sets. */
+#frame {
 	position: absolute;
 	left: 48dp;
 	top: 48dp;
-	width: 380dp;
-	background: #101418e6;
-	border: 1dp #ffffff22;
-	border-radius: 10dp;
-	box-shadow: #00000099 0 8dp 24dp;
+	width: 420dp;
+	transform-origin: left top;
 }
-#title {
-	padding: 16dp 20dp 2dp 20dp;
-	font-size: 30dp;
-	font-weight: bold;
-	color: #ff5fa2;
+#frame.right {
+	left: auto;
+	right: 48dp;
+	transform-origin: right top;
 }
-#path {
-	padding: 0 20dp 12dp 20dp;
-	font-size: 14dp;
-	color: #ffffff80;
+#frame.small { transform: scale(0.85); }
+#frame.large { transform: scale(1.2); }
+
+#panel {
+	background: #0f1114f2;
+	border: 1dp #ffffff1a;
+	border-radius: 12dp;
+	box-shadow: #00000080 0 12dp 32dp;
 }
 
+/* The menu's own fonts, where the scripthook can bring them (main.js). A weight a family has no file for is drawn
+   in the nearest it has. */
+#frame.fonts { font-family: "IBM Plex Sans"; }
+#frame.fonts #position,
+#frame.fonts #where,
+#frame.fonts .row .value,
+#frame.fonts .key { font-family: "JetBrains Mono"; }
+#frame.fonts .row .chevron { font-family: "IBM Plex Sans"; }
+
+/* Known issue: a shadow under a scaled panel makes RmlUi's DirectX 11 renderer draw the panel a quarter more
+   see-through (alpha 185 for 242, read from a picture of it), so the other sizes go without the shadow. */
+#frame.small #panel,
+#frame.large #panel { box-shadow: none; }
+
+#header { padding: 18dp 20dp 16dp 20dp; }
+#path {
+	display: flex;
+	align-items: center;
+	font-size: 11dp;
+	color: #6f7583;
+}
+#mark {
+	width: 8dp;
+	height: 8dp;
+	margin-right: 8dp;
+	border-radius: 2dp;
+	background: #ec5f9f;
+}
+#crumbs {
+	flex-grow: 1;
+	font-weight: bold;
+	letter-spacing: 1.2dp;
+	text-transform: uppercase;
+}
+#crumbs .last { color: #a3a8b3; }
+#crumbs .slash {
+	font-weight: normal;
+	color: #6f7583;
+}
+#titles {
+	display: flex;
+	align-items: flex-end;
+	margin-top: 6dp;
+}
+#title {
+	font-size: 26dp;
+	font-weight: bold;
+}
+#sub {
+	margin: 0 0 4dp 10dp;
+	font-size: 14dp;
+	color: #a3a8b3;
+}
+#line {
+	height: 2dp;
+	decorator: linear-gradient(to right, #ec5f9f 0%, #f2a65a 55%, #f2a65a00 100%);
+}
+
+#rows {
+	position: relative;
+	padding: 8dp 8dp 6dp 8dp;
+}
+.section {
+	padding: 12dp 14dp 4dp 14dp;
+	font-size: 11dp;
+	font-weight: bold;
+	letter-spacing: 1.2dp;
+	text-transform: uppercase;
+	color: #6f7583;
+}
 .row {
 	display: flex;
-	justify-content: space-between;
-	padding: 9dp 20dp;
+	align-items: center;
+	height: 44dp;
+	margin-bottom: 2dp;
+	padding: 0 14dp;
+	border-radius: 8dp;
 }
+.row .label { flex-grow: 1; }
+.row .value {
+	display: flex;
+	align-items: center;
+	font-size: 13dp;
+	color: #a3a8b3;
+}
+.row .value div { margin-left: 8dp; }
+.row .chevron {
+	font-size: 20dp;
+	color: #6f7583;
+}
+.row .state { color: #6f7583; }
+.row .state.on { color: #45c486; }
+.row.danger .label { color: #f2675a; }
+
+.toggle {
+	width: 34dp;
+	height: 20dp;
+	border-radius: 10dp;
+	background: #ffffff24;
+}
+.row .value .toggle .knob {
+	width: 14dp;
+	height: 14dp;
+	margin: 3dp 0 0 3dp;
+	border-radius: 7dp;
+	background: #a3a8b3;
+}
+.toggle.on { background: #45c486; }
+.row .value .toggle.on .knob {
+	margin-left: 17dp;
+	background: #ffffff;
+}
+.slider {
+	width: 76dp;
+	height: 4dp;
+	border-radius: 2dp;
+	background: #ffffff24;
+}
+.row .value .slider .fill {
+	height: 4dp;
+	margin-left: 0;
+	border-radius: 2dp;
+	background: #ec5f9f;
+}
+.pips { display: flex; }
+.row .value .pips .pip {
+	width: 8dp;
+	height: 8dp;
+	margin-left: 3dp;
+	border-radius: 2dp;
+	background: #ffffff24;
+}
+.row .value .pips .pip.on { background: #f2a65a; }
+.tick {
+	width: 8dp;
+	height: 8dp;
+	border-radius: 4dp;
+	background: #ec5f9f;
+}
+.key {
+	padding: 1dp 6dp 2dp 6dp;
+	border: 1dp #ffffff2e;
+	border-radius: 4dp;
+	font-size: 11dp;
+	color: #a3a8b3;
+}
+
+/* The row picked. */
 .row.selected {
-	background: #ff5fa2;
-	color: #101418;
+	background: #ec5f9f;
+	color: #1a0a12;
 }
-.value { color: #ffffff80; }
-.value.on { color: #4cd964; }
-.row.selected .value { color: #101418; }
-/* A row above or below the ones shown. */
-.more {
-	padding: 2dp 20dp;
-	font-size: 12dp;
-	color: #ffffff55;
-	text-align: center;
+.row.selected .label { font-weight: bold; }
+.row.selected .value,
+.row.selected .chevron,
+.row.selected .state,
+.row.selected .state.on,
+.row.selected.danger .label { color: #1a0a12; }
+.row.selected .value .text { font-weight: bold; }
+.row.selected .toggle,
+.row.selected .slider { background: #1a0a1240; }
+.row.selected .value .toggle .knob { background: #1a0a12; }
+.row.selected .toggle.on { background: #1a0a12; }
+.row.selected .value .toggle.on .knob { background: #ec5f9f; }
+.row.selected .value .slider .fill,
+.row.selected .value .pips .pip.on,
+.row.selected .tick { background: #1a0a12; }
+.row.selected .value .pips .pip { background: #1a0a1240; }
+.row.selected .key {
+	border-color: #1a0a1266;
+	color: #1a0a12;
+}
+
+/* A row that does nothing now, and the same row picked. */
+.row.off,
+.row.off .value,
+.row.off .state,
+.row.off .state.on,
+.row.off.danger .label { color: #6f7583; }
+.row.off .toggle,
+.row.off .toggle.on { background: #ffffff14; }
+.row.off .value .toggle .knob,
+.row.off .value .toggle.on .knob,
+.row.off .value .slider .fill { background: #6f7583; }
+.row.off.selected {
+	background: #ec5f9f2e;
+	color: #a3a8b3;
+}
+.row.off.selected .label { font-weight: normal; }
+
+/* How far down a long page the rows shown are. */
+.track {
+	position: absolute;
+	right: 3dp;
+	top: 8dp;
+	bottom: 8dp;
+	width: 3dp;
+	border-radius: 2dp;
+	background: #ffffff14;
+}
+.thumb {
+	position: absolute;
+	left: 0;
+	width: 3dp;
+	border-radius: 2dp;
+	background: #ffffff66;
 }
 
 #note {
-	min-height: 38dp;
-	margin-top: 8dp;
-	padding: 10dp 20dp 0 20dp;
-	border-top: 1dp #ffffff22;
+	height: 54dp;
+	padding: 12dp 22dp 0 22dp;
+	border-top: 1dp #ffffff14;
 	font-size: 14dp;
-	color: #ffffffb0;
+	line-height: 20dp;
+	color: #a3a8b3;
 }
-#footer {
+#where {
 	display: flex;
-	justify-content: space-between;
-	padding: 10dp 20dp 12dp 20dp;
-	font-size: 12dp;
-	color: #ffffff66;
+	padding: 7dp 22dp 8dp 22dp;
+	border-top: 1dp #ffffff14;
+	font-size: 11dp;
+	color: #6f7583;
 }
-#status { color: #4cd964; }
-#status.failed { color: #ff6b6b; }
+#where.hidden { display: none; }
+#where .part { margin-right: 14dp; }
+#where .first { color: #a3a8b3; }
+#keys {
+	display: flex;
+	align-items: center;
+	padding: 10dp 20dp 12dp 20dp;
+	border-top: 1dp #ffffff14;
+	border-radius: 0 0 11dp 11dp;
+	background: #00000040;
+	font-size: 12dp;
+	color: #6f7583;
+}
+.hint {
+	display: flex;
+	align-items: center;
+	margin-right: 14dp;
+}
+.hint .key { margin-right: 4dp; }
+.hint .what { margin-left: 2dp; }
+
+/* What the last row did, under the menu. */
+#status {
+	display: none;
+	margin-top: 10dp;
+	padding: 8dp 14dp 9dp 14dp;
+	background: #0f1114f2;
+	border: 1dp #ffffff1a;
+	border-radius: 10dp;
+	font-size: 14dp;
+}
+#status.shown { display: inline-block; }
+#dot {
+	display: inline-block;
+	width: 8dp;
+	height: 8dp;
+	margin-right: 10dp;
+	border-radius: 4dp;
+	background: #45c486;
+}
+#status.failed #dot { background: #f2675a; }
+#said { display: inline; }
+
+/* The other colours to pick with. */
+#frame.teal #mark,
+#frame.teal .row.selected,
+#frame.teal .row .value .slider .fill,
+#frame.teal .tick { background: #3fc1b0; }
+#frame.teal #line { decorator: linear-gradient(to right, #3fc1b0 0%, #5fa8f2 55%, #5fa8f200 100%); }
+#frame.teal .row.selected .value .toggle.on .knob { background: #3fc1b0; }
+#frame.amber #mark,
+#frame.amber .row.selected,
+#frame.amber .row .value .slider .fill,
+#frame.amber .tick { background: #f2a65a; }
+#frame.amber #line { decorator: linear-gradient(to right, #f2a65a 0%, #ec5f9f 55%, #ec5f9f00 100%); }
+#frame.amber .row.selected .value .toggle.on .knob { background: #f2a65a; }
+#frame.violet #mark,
+#frame.violet .row.selected,
+#frame.violet .row .value .slider .fill,
+#frame.violet .tick { background: #a98bf5; }
+#frame.violet #line { decorator: linear-gradient(to right, #a98bf5 0%, #ec5f9f 55%, #ec5f9f00 100%); }
+#frame.violet .row.selected .value .toggle.on .knob { background: #a98bf5; }
+#frame.teal .row.selected .value .slider .fill,
+#frame.amber .row.selected .value .slider .fill,
+#frame.violet .row.selected .value .slider .fill,
+#frame.teal .row.selected .tick,
+#frame.amber .row.selected .tick,
+#frame.violet .row.selected .tick { background: #1a0a12; }
+#frame.teal .row.off.selected { background: #3fc1b02e; }
+#frame.amber .row.off.selected { background: #f2a65a2e; }
+#frame.violet .row.off.selected { background: #a98bf52e; }

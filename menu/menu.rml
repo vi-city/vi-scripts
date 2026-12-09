@@ -4,15 +4,31 @@
 	<link type="text/rcss" href="menu.rcss"/>
 </head>
 <body>
-	<div id="menu">
-		<div id="title">vi menu</div>
-		<div id="path"></div>
-		<div id="rows"></div>
-		<div id="note"></div>
-		<div id="footer">
-			<span id="status"></span>
-			<span id="keys">Up Down · Left Right · Enter · Backspace</span>
+	<div id="frame">
+		<div id="panel">
+			<div id="header">
+				<div id="path">
+					<div id="mark"/>
+					<div id="crumbs"></div>
+					<div id="position"></div>
+				</div>
+				<div id="titles">
+					<div id="title"></div>
+					<div id="sub"></div>
+				</div>
+			</div>
+			<div id="line"/>
+			<div id="rows"></div>
+			<div id="note"></div>
+			<div id="where"></div>
+			<div id="keys">
+				<div class="hint"><div class="key">↑</div><div class="key">↓</div><div class="what">Move</div></div>
+				<div class="hint"><div class="key">←</div><div class="key">→</div><div class="what">Change</div></div>
+				<div class="hint"><div class="key">Enter</div><div class="what">Select</div></div>
+				<div class="hint"><div class="key">Bksp</div><div class="what">Back</div></div>
+			</div>
 		</div>
+		<div id="status"><div id="dot"/><div id="said"></div></div>
 	</div>
 </body>
 </rml>
