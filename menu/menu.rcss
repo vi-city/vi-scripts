@@ -1,0 +1,70 @@
+/* RmlUi gives elements no styles of its own: what is a block is said here. */
+body {
+	display: block;
+	width: 100%;
+	height: 100%;
+	font-family: "Segoe UI";
+	font-size: 18dp;
+	color: #f2f2f2;
+}
+div { display: block; }
+
+#menu {
+	position: absolute;
+	left: 48dp;
+	top: 48dp;
+	width: 380dp;
+	background: #101418e6;
+	border: 1dp #ffffff22;
+	border-radius: 10dp;
+	box-shadow: #00000099 0 8dp 24dp;
+}
+#title {
+	padding: 16dp 20dp 2dp 20dp;
+	font-size: 30dp;
+	font-weight: bold;
+	color: #ff5fa2;
+}
+#path {
+	padding: 0 20dp 12dp 20dp;
+	font-size: 14dp;
+	color: #ffffff80;
+}
+
+.row {
+	display: flex;
+	justify-content: space-between;
+	padding: 9dp 20dp;
+}
+.row.selected {
+	background: #ff5fa2;
+	color: #101418;
+}
+.value { color: #ffffff80; }
+.value.on { color: #4cd964; }
+.row.selected .value { color: #101418; }
+/* A row above or below the ones shown. */
+.more {
+	padding: 2dp 20dp;
+	font-size: 12dp;
+	color: #ffffff55;
+	text-align: center;
+}
+
+#note {
+	min-height: 38dp;
+	margin-top: 8dp;
+	padding: 10dp 20dp 0 20dp;
+	border-top: 1dp #ffffff22;
+	font-size: 14dp;
+	color: #ffffffb0;
+}
+#footer {
+	display: flex;
+	justify-content: space-between;
+	padding: 10dp 20dp 12dp 20dp;
+	font-size: 12dp;
+	color: #ffffff66;
+}
+#status { color: #4cd964; }
+#status.failed { color: #ff6b6b; }
