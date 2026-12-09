@@ -88,7 +88,7 @@ function hold(target, flying) {
 export function toggle() {
   on = !on;
   if (on) {
-    ped = natives.playerPedId();
+    ped = natives.getLocalPlayerPed();
     if (ped === null) {
       on = false;
       return "noclip: no player to fly";
@@ -104,7 +104,7 @@ export function toggle() {
 
 function fly() {
   // The ped is replaced when a save loads: the one held may be gone.
-  const now = natives.playerPedId();
+  const now = natives.getLocalPlayerPed();
   if (now === null) return;
   if (now !== ped) {
     ped = now;
@@ -125,7 +125,7 @@ function fly() {
     z: at.z + (forward.z * ahead + rise) * step,
   };
   natives.setEntityCoordsNoOffset(ped, to, true, true, true, 0);
-  natives.setEntityHeading(ped, yaw);
+  natives.setEntityHeadingRadians(ped, yaw);
 }
 
 setTick(() => {
