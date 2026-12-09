@@ -85,6 +85,10 @@ function hold(target, flying) {
   natives.setEntityInvincible(target, flying);
 }
 
+export function isOn() {
+  return on;
+}
+
 export function toggle() {
   on = !on;
   if (on) {
